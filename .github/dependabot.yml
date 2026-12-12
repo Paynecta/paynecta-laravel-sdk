@@ -1,0 +1,15 @@
+# Keeps dependencies current. Security fixes are opened as soon as an advisory
+# lands; routine updates come weekly, minor and patch grouped into one PR.
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Africa/Nairobi"
+    open-pull-requests-limit: 10
+    groups:
+      composer-minor-and-patch:
+        update-types: ["minor", "patch"]
